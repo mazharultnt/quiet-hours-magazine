@@ -1,0 +1,6 @@
+.list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 20px 0 0; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px; font-size: 0.9rem; color: var(--ink); text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease); }
+.chip:hover { border-color: var(--terracotta-deep); color: var(--terracotta-deep); }
+.chip:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+.chip[aria-current="page"] { background: var(--terracotta-deep); border-color: var(--terracotta-deep); color: var(--paper); }
+.count { font-size: 0.78rem; opacity: 0.7; }

@@ -1,0 +1,20 @@
+.hero { overflow: hidden; }
+.frame { position: relative; max-width: 1280px; margin-inline: auto; }
+.img { width: 100%; height: auto; animation: fade 1.2s var(--ease) both; }
+.copy { padding: 28px var(--gutter) 8px; }
+.copy h1 { font-size: clamp(2.6rem, 10vw, 3.6rem); margin: 14px 0; }
+.copy h1 em { font-style: italic; color: var(--terracotta-deep); font-weight: 400; }
+.lead { color: var(--ink-soft); max-width: 460px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* বড় পর্দায় লেখা ছবির উপরে, খালি অংশে */
+@media (min-width: 960px) {
+  .img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); }
+  .copy { position: absolute; left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); top: 50%; transform: translateY(-54%); width: min(44%, 520px); padding: 0; }
+  .copy h1 { font-size: clamp(3rem, 4.8vw, 4.9rem); }
+}
+
+.a1, .a2, .a3, .a4 { opacity: 0; animation: rise 0.9s var(--ease) forwards; }
+.a1 { animation-delay: 0.05s; } .a2 { animation-delay: 0.18s; } .a3 { animation-delay: 0.32s; } .a4 { animation-delay: 0.46s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }

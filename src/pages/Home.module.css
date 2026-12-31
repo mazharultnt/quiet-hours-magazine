@@ -1,0 +1,33 @@
+.featured { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 5vw, 56px); align-items: stretch; }
+.side { display: grid; grid-template-rows: 1fr 1fr; align-self: stretch; }
+.side > * { display: flex; flex-direction: column; justify-content: center; }
+.side > * + * { border-top: 1px solid var(--line); }
+.side > :first-child { padding-bottom: 24px; }
+.side > :last-child { padding-top: 24px; }
+.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.cats li + li { border-left: 1px solid var(--line); }
+.cat { display: block; height: 100%; padding: 28px 24px; text-decoration: none; transition: background 0.3s; }
+.cat:hover { background: var(--paper); }
+.catNum { font-family: var(--font-display); font-style: italic; color: var(--terracotta); font-size: 1.1rem; }
+.cat h3 { font-size: 2rem; margin: 6px 0 8px; }
+.cat p { color: var(--ink-soft); font-size: 0.92rem; min-height: 3.2em; }
+.catCount { display: inline-block; margin-top: 14px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta-deep); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
+.note { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: center; }
+.noteImg { width: 100%; height: auto; border: 1px solid var(--line); }
+.noteTitle { font-size: clamp(2rem, 4.4vw, 3rem); margin: 8px 0 14px; }
+.noteText { color: var(--ink-soft); max-width: 480px; margin-bottom: 24px; }
+@media (max-width: 960px) {
+  .featured, .note { grid-template-columns: 1fr; }
+  .side { grid-template-rows: none; }
+  .side > * { padding-block: 20px !important; }
+  .cats { grid-template-columns: repeat(2, 1fr); }
+  .cats li:nth-child(3) { border-left: 0; }
+  .cats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cats { grid-template-columns: 1fr; }
+  .cats li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .grid { grid-template-columns: 1fr; }
+}
